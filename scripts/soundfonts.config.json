@@ -1,0 +1,48 @@
+{
+  "_note": "Only freely redistributable banks. The bank is downloaded locally by scripts/fetch-soundfonts.js (never hot-linked from the app). One file can offer several manifest options, each selecting a General MIDI guitar program (24 nylon, 25 steel, 26 jazz, 27 clean, 29 overdrive, 30 distortion). big=true entries need --all.",
+  "banks": [
+    {
+      "id": "generaluser-gs",
+      "name": "GeneralUser GS",
+      "kind": "gm",
+      "url": "https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/main/GeneralUser-GS.sf2",
+      "license": "GeneralUser GS License v2.0 (free use and redistribution)",
+      "attribution": "S. Christian Collins",
+      "source": "https://schristiancollins.com/generaluser.php",
+      "sha256": "9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe",
+      "bytes": 32319396,
+      "options": [
+        {
+          "id": "generaluser-nylon",
+          "name": "GeneralUser GS \u00b7 Nylon guitar",
+          "program": 24
+        },
+        {
+          "id": "generaluser-steel",
+          "name": "GeneralUser GS \u00b7 Steel guitar",
+          "program": 25
+        },
+        {
+          "id": "generaluser-jazz",
+          "name": "GeneralUser GS \u00b7 Jazz guitar",
+          "program": 26
+        },
+        {
+          "id": "generaluser-clean",
+          "name": "GeneralUser GS \u00b7 Clean electric",
+          "program": 27
+        },
+        {
+          "id": "generaluser-overdrive",
+          "name": "GeneralUser GS \u00b7 Overdriven electric",
+          "program": 29
+        },
+        {
+          "id": "generaluser-distortion",
+          "name": "GeneralUser GS \u00b7 Distortion electric",
+          "program": 30
+        }
+      ]
+    }
+  ]
+}

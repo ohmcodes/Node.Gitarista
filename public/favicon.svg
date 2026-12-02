@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+  <rect width="64" height="64" rx="14" fill="#070b16"/>
+  <!-- six strings -->
+  <g stroke="#f1f5f9" stroke-opacity=".28" stroke-width="1.4"><path d="M14 6v52M19.6 6v52M25.2 6v52M30.8 6v52M36.4 6v52M42 6v52"/></g>
+  <!-- guitar pick -->
+  <path d="M32 9C46 9 54 17 52 29C50 43 39 56 32 56C25 56 14 43 12 29C10 17 18 9 32 9Z" fill="url(#g)"/>
+  <path d="M32 16C40 16 45 21 44 28C43 36 37 45 32 45C27 45 21 36 20 28C19 21 24 16 32 16Z" fill="#070b16" fill-opacity=".18"/>
+  <!-- strings across the pick -->
+  <g stroke="#070b16" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"><path d="M22 18v26M27 16v30M32 16v30M37 16v30M42 18v26"/></g>
+  <circle cx="32" cy="30" r="3.2" fill="#f1f5f9"/>
+</svg>

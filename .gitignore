@@ -155,3 +155,24 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Gitarista
+!.env.example
+public/sheets/index.json
+# runtime data stays private (db, certs, logs, caches) - except the harvest state that matches the committed sheets
+data/*
+!data/harvest-state.json
+android/local.properties
+dist/
+media-out/
+public/sheets/community/
+dist/
+android/
+build/
+media-out/
+
+# release signing + moderated sheets
+secrets/
+*.jks
+*.keystore
+public/sheets/_hidden/

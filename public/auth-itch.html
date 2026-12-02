@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8"><title>Signing in…</title>
+<body style="font-family:system-ui;background:#070b16;color:#e5ecf8;padding:2rem">Signing in…
+<script>
+  // itch.io implicit flow returns #access_token=...; hand it to the opener and close.
+  const t = new URLSearchParams(location.hash.slice(1)).get('access_token');
+  if (t && window.opener) window.opener.postMessage({ itchToken: t }, location.origin);
+  document.body.textContent = t ? 'Signed in. You can close this window.' : 'Sign-in failed.';
+</script>
+</body>

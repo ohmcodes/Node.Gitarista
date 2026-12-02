@@ -1,0 +1,7 @@
+{
+  "appId": "com.ohmcodes.gitarista",
+  "appName": "Gitarista",
+  "webDir": "dist/app",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false }
+}

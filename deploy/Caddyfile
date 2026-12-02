@@ -1,0 +1,10 @@
+# Reverse proxy for https://gitarista.ohmcodes.com (automatic HTTPS). Run Caddy next to docker compose.
+gitarista.ohmcodes.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3020
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Permissions-Policy "microphone=(self), midi=(self), fullscreen=(self)"
+	}
+}

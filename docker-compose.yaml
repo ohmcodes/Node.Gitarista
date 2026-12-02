@@ -1,0 +1,33 @@
+# The image is lean (no npm/downloads baked in). Run the steps in deploy/runtime-steps.txt from your own startup script
+# before starting the command (or wrap it: ["sh","deploy/run-steps.sh","node","server.js"]).
+#
+# PERSISTENT volumes (survive redeploys; a named volume is seeded from the image the FIRST time it is created, never again):
+#   data        sqlite db (accounts, progress, scores, comments) + harvester state
+#   community   sheets published by users
+#   live        sheets the daily harvester adds AFTER deploy (committed sheets stay in the image, so image updates still reach you)
+#   soundfonts  SoundFont banks (seeded from the image / Git LFS once; afterwards the volume is the source, so LFS can be dropped)
+x-persist: &persist
+  - data:/app/data
+  - community:/app/public/sheets/community
+  - live:/app/public/sheets/live
+  - soundfonts:/app/public/soundfonts
+services:
+  web:
+    build: .
+    ports: ["3020:3020"]
+    env_file: [.env]
+    environment: [HARVEST_OUT=/app/public/sheets/live]
+    volumes: *persist
+    restart: unless-stopped
+  harvester:
+    build: .
+    command: ["node", "scripts/harvest/worker.js"]
+    env_file: [.env]
+    environment: [HARVEST_OUT=/app/public/sheets/live]
+    volumes: *persist
+    restart: unless-stopped
+volumes:
+  data:
+  community:
+  live:
+  soundfonts:

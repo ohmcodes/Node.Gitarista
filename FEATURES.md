@@ -1,0 +1,52 @@
+# Features
+
+## Done
+- Falling-notes player with 6 vertical string lanes (low E left, high e right); each note shows its fret number (0 = open) or its note name, and lands on a fretboard strip at the bottom (tap a string/fret to play it)
+- Wait-for-me and Play-along modes; Perfect / Good / Bad / Missed judging, combo, score, 1-5 star result
+- Microphone note detection for guitar (chords supported), device picker (PC / tablet / USB-C / audio interface), sensitivity, rhythm-only check; tuned for the strong 2nd/3rd partials of low strings
+- Part selection: both / lead (melody or solo line) / rhythm (chords, bass, accompaniment); backing sound toggle
+- Fretting-finger badges 1-4 (index to pinky, 0 = open) computed by the app
+- Tunings: Standard, Drop D, Half step down, DADGAD, Open G, Open D (lessons carry their own tuning; the fretboard, mic and synth follow it)
+- Toggles: fret numbers / note letters / Do-Re-Mi / off, speed, string colors, hit effects
+- Built-in guitar-family synth: Nylon guitar, Steel guitar, Clean electric, Overdrive electric, Acoustic bass, Synth lead, Pluck / harp (plucked-string synthesis)
+- Library: starter sheets (public domain / original), search, genre/level/part filters (genres include rock and flamenco), personal star ratings, local progress
+- Moving background (drifting aurora glows + parallax stars, pulses on hits; toggleable)
+- Dark/light theme with accent color dropdown and colored accent circles
+- Accounts: guest (local), Google, itch.io sign-in (needs client IDs in .env); Bearer-token sessions; progress syncs to the account (max-merge, offline-safe)
+- Community ratings (average shown on cards) and per-sheet comments
+- Tab editor (#/edit): blank template or fork any sheet; a TAB roll with 6 string lanes (low E at the bottom, like tab), notes as blocks with the fret number, click a lane to add, type digits to retype a fret, drag to move/resize, snap, zoom, lyrics, tuning picker; preview playback; save on device, import/export JSON
+- Print / save as PDF: engraved treble staff (written an octave above sounding pitch, G clef with an 8 below) plus a 6-line TAB staff with fret numbers (noteheads, stems, beams, rests, ties, key and time signatures, lyrics)
+- Share to community (signed in): validated, license required, owner-only updates; shows in the library with creator
+- Full-screen button and hide-panel button in the player (iOS fallback included)
+- LAN HTTPS (self-signed) so tablets/phones can use the microphone: https://<pc-ip>:3021
+- Compose studio (#/compose): multi-track TAB roll, 7 built-in instruments per track, volume/mute/solo, record from mic or MIDI guitar with count-in, export **MP3 / WAV / MIDI**, "Make lesson" to turn tracks into a lead/rhythm practice sheet
+- Tablet fretboard: multi-touch chords, held notes that ring, finger glide across strings; USB/Bluetooth MIDI guitar / controller input (Web MIDI)
+- Game: challenge mode (play-along with fixed rules, speed multiplier), daily challenge, quick picks, per-sheet and global leaderboards (server, signed-in), server-issued run tokens
+- Listen button: the whole sheet plays itself without stopping (both parts) as a demo
+- "Mute my sounds": hear only your own guitar (auto-enabled with the mic)
+- Import (#/import): MIDI, MusicXML (.musicxml/.xml/.mxl), sheet PDF/photo (server OMR via optional Audiveris), Gitarista JSON, audio/video (beta offline transcriber, optional vocal reduction, tempo guess) and record-yourself-to-lesson; imported pitches get playable string/fret positions automatically
+- 9 animated stage backgrounds (aurora, warp, synthwave, waves, fireflies, floating notes, equalizer, mix) that react to tempo and hits
+- Volume slider; separate lead/rhythm colors; icon theme toggle
+- 8 hit-effect styles (sparks, ripples, fireworks, light beam, confetti, shockwave, stars, mix) scaled by Perfect/Good/Bad, red miss flash, combo milestone banner every 10
+- Backing selector (other part / metronome / both / off); "Hear only my guitar" mutes everything the app plays (Listen still plays)
+- SoundFonts: GeneralUser GS (all General MIDI programs; guitar programs 24 nylon, 25 steel, 26 jazz, 27 clean, 29 overdrive, 30 distortion) via `npm run soundfonts`, plus upload your own .sf2 (kept on the device); used in the player, editor and composer. (Real VST plugins cannot run in a browser.)
+- Practice loop (A-B repeat), installable PWA with offline support (network-first service worker), generated icons
+- Settings apply live while playing (switching part mid-song re-requests the notes of the part you now play)
+- TAB roll view controls: size, pan (hand tool, Space-drag, middle mouse), ctrl+wheel and pinch zoom, Fit to notes, step cursor
+- Computer keyboard as a fretboard (player, editor, composer): 6 columns = 6 strings, 4 rows = 4 consecutive frets, `[` `]` move the hand position; Web MIDI guitar/controller input; **Step input** (type notes with PC keys/MIDI), record to a track from PC keys or MIDI
+- Builds: itch.io HTML5 zip, Windows portable .exe (Electron), Android debug APK and signed Play .aab (Capacitor), all talking to gitarista.ohmcodes.com
+- Media automation: `npm run media` regenerates screenshots, demo video + GIF, itch.io cover/banner/page text and the README gallery from the live app
+- Holiday and worship music: public-domain hymns and carols from the Open Hymnal Project (melody as lead, other voices as rhythm, simplified to guitar range, first stanza only), with Christmas / Worship / Easter quick filters, graded by difficulty
+- Create and Compose recording in two modes: **real guitar (microphone)** or **PC keys / MIDI guitar**, 4-beat count-in, quantized to the snap
+- Lean Docker image: only `npm ci` runs at container start (`deploy/runtime-steps.txt`); sheets, SoundFonts and harvest state are committed, so no fresh harvest/download is needed
+- Profile page, report/delete community sheets, moderation queue
+- Help page, footer with GitHub + donation links
+- Daily incremental sheet harvester (separate worker, resumable, polite rate limit) with a **Mutopia Project** adapter for its Guitar category and an Open Hymnal adapter: per-sheet license + source attribution, auto lead/rhythm split, auto difficulty, "New" badge and "Added today / this week" filter
+
+## Planned
+- Verify on real hardware: guitar through a phone/tablet/PC mic and through an audio interface, MIDI guitar, APK on a device
+- Chord-diagram library and chord-name labels in the player
+- Bends, slides, hammer-ons and pull-offs as note techniques (tab symbols and judging)
+- More harvest sources (only after robots + licence checks): OpenScore, Wikimedia Commons public-domain scores
+- Multi-voice engraving, tuplets, slurs; voice separation and an ML transcriber for audio import
+- Windows code signing, Play Console listing

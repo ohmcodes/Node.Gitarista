@@ -1,0 +1,70 @@
+{
+ "banks": [
+  {
+   "id": "generaluser-nylon",
+   "name": "GeneralUser GS · Nylon guitar",
+   "kind": "gm",
+   "program": 24,
+   "file": "generaluser-gs.sf2",
+   "size": 32319396,
+   "license": "GeneralUser GS License v2.0 (free use and redistribution)",
+   "attribution": "S. Christian Collins",
+   "source": "https://schristiancollins.com/generaluser.php"
+  },
+  {
+   "id": "generaluser-steel",
+   "name": "GeneralUser GS · Steel guitar",
+   "kind": "gm",
+   "program": 25,
+   "file": "generaluser-gs.sf2",
+   "size": 32319396,
+   "license": "GeneralUser GS License v2.0 (free use and redistribution)",
+   "attribution": "S. Christian Collins",
+   "source": "https://schristiancollins.com/generaluser.php"
+  },
+  {
+   "id": "generaluser-jazz",
+   "name": "GeneralUser GS · Jazz guitar",
+   "kind": "gm",
+   "program": 26,
+   "file": "generaluser-gs.sf2",
+   "size": 32319396,
+   "license": "GeneralUser GS License v2.0 (free use and redistribution)",
+   "attribution": "S. Christian Collins",
+   "source": "https://schristiancollins.com/generaluser.php"
+  },
+  {
+   "id": "generaluser-clean",
+   "name": "GeneralUser GS · Clean electric",
+   "kind": "gm",
+   "program": 27,
+   "file": "generaluser-gs.sf2",
+   "size": 32319396,
+   "license": "GeneralUser GS License v2.0 (free use and redistribution)",
+   "attribution": "S. Christian Collins",
+   "source": "https://schristiancollins.com/generaluser.php"
+  },
+  {
+   "id": "generaluser-overdrive",
+   "name": "GeneralUser GS · Overdriven electric",
+   "kind": "gm",
+   "program": 29,
+   "file": "generaluser-gs.sf2",
+   "size": 32319396,
+   "license": "GeneralUser GS License v2.0 (free use and redistribution)",
+   "attribution": "S. Christian Collins",
+   "source": "https://schristiancollins.com/generaluser.php"
+  },
+  {
+   "id": "generaluser-distortion",
+   "name": "GeneralUser GS · Distortion electric",
+   "kind": "gm",
+   "program": 30,
+   "file": "generaluser-gs.sf2",
+   "size": 32319396,
+   "license": "GeneralUser GS License v2.0 (free use and redistribution)",
+   "attribution": "S. Christian Collins",
+   "source": "https://schristiancollins.com/generaluser.php"
+  }
+ ]
+}

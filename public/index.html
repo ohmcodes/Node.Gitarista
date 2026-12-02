@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-accent="cyan">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gitarista — Learn guitar with falling notes</title>
+  <meta name="description" content="Interactive guitar lessons: falling notes on six string lanes, fretboard and tab, microphone note checking, free sheets and community sharing.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#070b16">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="#/"><b>Gitarista</b></a>
+    <nav id="nav"><a href="#/" data-r="">Library</a><a href="#/edit" data-r="edit">Create</a><a href="#/game" data-r="game">Game</a><a href="#/compose" data-r="compose">Compose</a><a href="#/import" data-r="import">Import</a><a href="#/help" data-r="help">Help</a></nav>
+    <button id="acct">Sign in</button>
+    <button id="themeBtn" class="icon-btn" title="Switch light / dark" aria-label="Switch light or dark theme"></button>
+    <div class="dd" id="accent"><button id="accentBtn" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" title="Accent color"><i class="dot"></i><span class="caret">▾</span></button><ul id="accentMenu" class="dd-menu" role="listbox" hidden></ul></div>
+  </header>
+  <main id="view"></main>
+  <footer id="footer"></footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

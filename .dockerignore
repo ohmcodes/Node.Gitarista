@@ -1,0 +1,11 @@
+node_modules
+dist
+android
+media-out
+build
+data/*
+!data/harvest-state.json
+public/sheets/community
+public/sheets/index.json
+.git
+.env

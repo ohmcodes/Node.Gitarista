@@ -1,0 +1,87 @@
+{
+  "name": "node-gitarista",
+  "version": "0.1.0",
+  "description": "Interactive guitar learning app: falling-note tab, fretboard, mic-checked practice, community sheets and a tab composer",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build:sheets": "node scripts/build-sheets.js",
+    "harvest": "node scripts/harvest/run.js",
+    "harvest:daemon": "node scripts/harvest/worker.js",
+    "harvest:reclassify": "node scripts/harvest/reclassify.js",
+    "soundfonts": "node scripts/fetch-soundfonts.js",
+    "check:assets": "node scripts/check-assets.js",
+    "icons": "node scripts/make-icons.js",
+    "media": "node scripts/media/run.js",
+    "harvest:check": "node scripts/harvest/check.js",
+    "test": "node --test test/*.test.js",
+    "build:app": "node scripts/build-all.js",
+    "build:itch": "node scripts/build-all.js",
+    "build:electron": "node scripts/build-all.js && electron-builder --win portable",
+    "build:apk": "node scripts/build-apk.js",
+    "keystore": "node scripts/make-keystore.js",
+    "electron": "node scripts/build-all.js && electron .",
+    "build:all": "node scripts/build-all.js && electron-builder --win portable && node scripts/build-apk.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohmcodes/Node.Gitarista.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/ohmcodes/Node.Gitarista/issues"
+  },
+  "homepage": "https://github.com/ohmcodes/Node.Gitarista#readme",
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "compression": "^1.8.2",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "node-cron": "^4.6.0",
+    "selfsigned": "^5.5.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "ffmpeg-static": "^5.3.0",
+    "playwright-core": "^1.65.1",
+    "png-to-ico": "^3.0.2",
+    "sharp": "^0.35.6",
+    "spessasynth_core": "^4.4.15",
+    "spessasynth_lib": "^4.4.11"
+  },
+  "build": {
+    "appId": "com.ohmcodes.gitarista",
+    "productName": "Gitarista",
+    "copyright": "Copyright (c) ohmcodes.com",
+    "directories": {
+      "output": "dist/electron",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "dist/app/**/*",
+      "package.json",
+      "!**/node_modules/**"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "artifactName": "Gitarista-${version}-portable.exe"
+    }
+  }
+}

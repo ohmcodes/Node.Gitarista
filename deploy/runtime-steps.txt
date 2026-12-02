@@ -1,0 +1,23 @@
+# Gitarista - steps to run when the container STARTS (npm is not baked into the image).
+# Sheets (starter pack + harvested sheets), SoundFonts (Git LFS) and the harvest state are COMMITTED, so no fresh harvest or download is needed.
+# Lines starting with "#" are comments. Each step is idempotent.
+#
+# --- required ---
+# 0) the checkout must contain the LFS files:   git lfs pull        (SoundFonts are tracked with Git LFS; without them the sound picker lists nothing)
+npm ci --omit=dev
+# confirm the SoundFonts are real files, not Git LFS stubs (warns only):
+node scripts/check-assets.js
+# (the sheet index is rebuilt automatically when the server starts)
+#
+# --- start (one container each, or both in your supervisor) ---
+# web server (port 3020):          node server.js
+# daily harvester (03:00 cron):    node scripts/harvest/worker.js      # optional: only adds NEW free sheets, uses the committed state
+#
+# --- optional maintenance (not needed to deploy) ---
+# node scripts/harvest/run.js          # import new free sheets now (then commit public/sheets/harvested + data/harvest-state.json)
+# node scripts/fetch-soundfonts.js     # re-download banks if the LFS copies are unavailable (GeneralUser GS, about 32 MB)
+# node scripts/harvest/reclassify.js   # re-apply difficulty thresholds offline
+#
+# --- optional: read sheet PDFs / photos (OMR) ---
+# Install Audiveris (https://github.com/Audiveris/audiveris, AGPL, needs Java 17+) on the web container and set AUDIVERIS_CMD to its launcher.
+# Without it, /api/omr/status reports available:false and the Import page tells users to use MIDI/MusicXML.
